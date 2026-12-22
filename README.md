@@ -29,7 +29,7 @@ One row per year since 1838.
 
 - **Two ONS series joined at 2023.** ONS stopped its long summary table after 2022, so later years come from each year's birth-registrations workbook. Both count every birth in England and Wales, including 100 to 160 a year to mothers who live elsewhere.
 - **Two years of rates use older population figures.** ONS later revised its population estimates for 2022 and 2023 and recalculated the fertility rate, which cut 2023 from 1.44 to 1.42. We use the new figures. We found no revised `general_fertility_rate` or `crude_birth_rate` for those two years, so those are as first published and probably slightly high.
-- **Early totals are too low.** Parents had no legal duty to report a birth to the registrar until [an 1874 law](https://www.legislation.gov.uk/ukpga/Vict/37-38/88/enacted) took effect in 1875, and [some births were never recorded](https://doi.org/10.1080/00324728.1951.10416675), especially in the 1840s.
+- **Early totals are too low.** Parents had no legal duty to report a birth to the registrar until [an 1874 law](https://www.legislation.gov.uk/ukpga/Vict/37-38/88/enacted) took effect in 1875, and [some births were never recorded](https://doi.org/10.1080/00324728.1951.10416675).
 - **England and Wales only.** Scotland and Northern Ireland publish their own figures, so these are not UK totals.
 
 ## Source and licence

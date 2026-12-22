@@ -1,0 +1,36 @@
+{
+  "retrieved": "2026-12-22",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "summary-2022.xlsx",
+      "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/birthsummarytables/2022/birthssummary2022refreshedpopulations.xlsx",
+      "bytes": 123753,
+      "sha256": "891870b385542849733a926f9160e809dda4baff47e84250eb37020fa8320e0e"
+    },
+    {
+      "name": "revised-fertility-2024.xlsx",
+      "url": "https://www.ons.gov.uk/visualisations/dvc3343/fig1wrapper/datadownload.xlsx",
+      "bytes": 17680,
+      "sha256": "33ecbdf66a1cac8f27a66c839604f0a574c69d0c56ed44dbfe27893305efd1f5"
+    },
+    {
+      "name": "registrations-2023.xlsx",
+      "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/birthsinenglandandwalesbirthregistrations/2023/2023birthregistrations.xlsx",
+      "bytes": 786931,
+      "sha256": "0c255b83d1d1226c61971f19bb2dbfceaa082f7733ecfe46c9094178e07d7fd2"
+    },
+    {
+      "name": "registrations-2024.xlsx",
+      "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/birthsinenglandandwalesbirthregistrations/2024/2024birthregistrations.xlsx",
+      "bytes": 861982,
+      "sha256": "234f5723dbf008f97f05b762cb66bdbfee1a2433468614728a1ce4d9c57a7edb"
+    },
+    {
+      "name": "registrations-2025.xlsx",
+      "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/birthsinenglandandwalesbirthregistrations/2025/2025birthregistrations.xlsx",
+      "bytes": 930280,
+      "sha256": "25bec6d3fd7d03135da3e9a57f4100e7187e99458f94084dae83872c7e7f27c7"
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "name": "england-wales-births",
+  "title": "Births and Fertility in England and Wales",
+  "description": "Live births in England and Wales every year since 1838, with fertility rates and mothers' average age since 1938. About 585,000 babies were born in 2025, the fewest since 1977.",
+  "keywords": [
+    "births in england and wales",
+    "uk birth rate",
+    "total fertility rate",
+    "fertility rate england and wales",
+    "births by year",
+    "ons births data",
+    "average age of mothers",
+    "births outside marriage",
+    "baby boom",
+    "replacement level fertility"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Office for National Statistics, Births in England and Wales: summary tables",
+      "path": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/birthsummarytables"
+    },
+    {
+      "title": "Office for National Statistics, Births in England and Wales: birth registrations",
+      "path": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/birthsinenglandandwalesbirthregistrations"
+    },
+    {
+      "title": "Office for National Statistics, Births in England and Wales: 2024 (refreshed populations), Figure 1",
+      "path": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/bulletins/birthsummarytablesenglandandwales/2024refreshedpopulations"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 660,
+    "gate": {
+      "minRows": 188,
+      "key": "year",
+      "maxKeyLoss": 0,
+      "dateField": "year"
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/births.csv",
+      "name": "births",
+      "title": "Births and fertility, one row per year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year of birth."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Live births in England and Wales, number of babies.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "male_births",
+            "type": "integer",
+            "description": "Live births of boys, number.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "female_births",
+            "type": "integer",
+            "description": "Live births of girls, number.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "boys_per_1000_girls",
+            "type": "integer",
+            "description": "Boys born for every 1,000 girls.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "births_within_marriage",
+            "type": "integer",
+            "description": "Live births to parents who were married or in a civil partnership, number. Blank before 1845.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "births_outside_marriage",
+            "type": "integer",
+            "description": "Live births to parents who were not married or in a civil partnership, number. Blank before 1845.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "outside_marriage_share",
+            "type": "number",
+            "description": "Births outside marriage or civil partnership as a share of all births, %. Blank before 1845.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "total_fertility_rate",
+            "type": "number",
+            "description": "Children a woman would have over her life at that year's birth rates for each age. Blank before 1938.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "general_fertility_rate",
+            "type": "number",
+            "description": "Births per 1,000 women aged 15 to 44. Blank before 1938.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "crude_birth_rate",
+            "type": "number",
+            "description": "Births per 1,000 people of all ages. Blank before 1938.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "mean_age_of_mother",
+            "type": "number",
+            "description": "Average age of mothers at childbirth, years, adjusted for how many women there are of each age. Blank before 1938.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "ONS release the year's births come from: the summary tables (to 2022) or that year's birth-registrations workbook. Says so if the rates are provisional."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "births-since-1838",
+      "title": "Fewer babies were born in England and Wales in 2025 than in any year since 1977",
+      "description": "Live births each year, thousands. There were 585,000 in 2025, 39% below the record 958,000 of 1920, just after the First World War. Births peaked again at 881,000 in 1947 and 876,000 in 1964, then fell to 569,000 in 1977. The other years below 2025 are 1933, 1941, 1976 and those before 1850.",
+      "resources": [
+        "births"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.births) / 1000",
+            "as": "v"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Births a year (thousands)",
+            "axis": {
+              "tickCount": 6
+            },
+            "scale": {
+              "zero": true,
+              "domainMax": 1050
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.25
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 50,
+              "opacity": 0
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Births (thousands)",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "indexof([1920,1947,1964,1977,2025], datum.yr) >= 0"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 55,
+              "color": "#111827"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1920"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": -13,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1920: 958,000"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1947"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": -8,
+              "dy": -13,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1947: 881,000"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1964"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "dy": -8,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1964: 876,000"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1977"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": 17,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1977: 569,000"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2025"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 2,
+              "dy": 18,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "2025: 585,000"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fertility-rate",
+      "title": "The fertility rate in England and Wales has fallen to a record low of 1.39 children per woman",
+      "description": "Children a woman would have over her life at each year's birth rates. It reached 2.93 in 1964, and since 1973 has stayed below the 2.08 needed to keep the population steady without migration. It recovered to 1.94 in 2010, then fell by more than a quarter to 1.39 in 2025, the lowest since records began in 1938.",
+      "resources": [
+        "births"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": "isValid(datum.total_fertility_rate) && datum.total_fertility_rate !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.total_fertility_rate)",
+            "as": "v"
+          },
+          {
+            "calculate": "2.08",
+            "as": "replacement"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Children per woman",
+            "axis": {
+              "tickCount": 6
+            },
+            "scale": {
+              "zero": true,
+              "domainMax": 3.2
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#8b929d",
+              "strokeDash": [
+                5,
+                4
+              ],
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "y": {
+                "field": "replacement",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2025"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -8,
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "Replacement level: 2.08"
+            },
+            "encoding": {
+              "y": {
+                "field": "replacement",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.25
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 50,
+              "opacity": 0
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Children per woman",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "indexof([1964,2001,2010,2025], datum.yr) >= 0"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 55,
+              "color": "#111827"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1964"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": -13,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1964: 2.93"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2001"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": 17,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "2001: 1.63"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2010"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": 20,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "2010: 1.94"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2025"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 2,
+              "dy": 18,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "2025: 1.39"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

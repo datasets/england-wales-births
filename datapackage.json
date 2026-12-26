@@ -281,8 +281,8 @@
             "mark": {
               "type": "text",
               "align": "center",
-              "dx": -8,
-              "dy": -13,
+              "dx": 14,
+              "dy": -23,
               "fontSize": 12,
               "color": "#111827",
               "text": "1947: 881,000"
@@ -312,8 +312,8 @@
             ],
             "mark": {
               "type": "text",
-              "align": "center",
-              "dx": 0,
+              "align": "right",
+              "dx": -2,
               "dy": 17,
               "fontSize": 12,
               "color": "#111827",
